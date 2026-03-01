@@ -1,0 +1,55 @@
+# Language: Turkish
+# Codepage: 857
+#
+# Spaces before text must be kept. Be sure that no spaces are
+# added to the end of the lines.
+#
+0.0:Kullanm:
+0.1:  VBMOUSE <EYLEM> <ARGšMANLAR..>
+0.2:Desteklenen eylem ve se‡enekler:
+0.3:  install                 Src yazlmn kur (varsaylan).
+0.4:    low                     Geleneksel belle§e ykle (yoksa UMB).
+0.5:  uninstall               Src yazlmn bellekten kaldr.
+0.6:  wheel <ON|OFF>          Tekerlek API deste§ini etkinleŸtir/devre dŸ brak.
+0.7:  wheelkey <TU|OFF>      Tekerle§i kaydrmada belli bir tuŸ basmn taklit
+0.8:                            et. Desteklenen tuŸlar: yukar, aŸa§, sayfa
+ 	                            yukar, sayfa aŸa§
+0.9:  integ <ON|OFF>          VirtualBox birleŸimini etkinleŸtir/deve dŸ brak.
+0.10:  hostcur <ON|OFF>        Fare imleci g”rntlenmesini etkinleŸtir/devre dŸ.
+0.11:  reset                   Fare srcsn sfrla.
+1.0:Fare tekerle§i bulundu ve etkinleŸtirildi\n
+1.1:Tekerlek deste§i %s olarak ayarlanyor\n
+1.2:etkinleŸtirilmiŸ
+1.3:devre dŸ
+1.4:Tekerlek hareketinde Yukar ˜mle‡ / AŸa§ ˜mle‡ tuŸ basmlarn oluŸtur\n
+1.5:Tekerlek hareketinde Yukar Sayfa / AŸa§ Sayfa tuŸ basmlarn oluŸtur\n
+1.6:Tekerlek ile tuŸ basm oluŸturulmas devre dŸ braklyor\n
+1.7:VirtualBox birleŸimi etkinleŸtirildi\n
+1.8:VirtualBox birleŸimi devre dŸ brakld\n
+1.9:VirtualBox birleŸimi zaten devre dŸ veya mevcut de§il\n
+1.10:Ev sahibi bilgisayardaki imle‡ %s olarak ayarlanyor\n
+1.11:VMware protokol srm %ld bulundu\n
+1.12:VMware birleŸimi etkinleŸtirildi\n
+1.13:VMware birleŸimi devre dŸ brakld\n
+1.14:VMware birleŸimi zaten devre dŸ veya mevcut de§il\n
+1.15:Ne VirtualBox ne de VMware birleŸimi mevcut de§il\n
+1.16:VirtualBox birleŸimi mevcut de§il\n
+1.17:Src kuruldu\n
+1.18:Src kaldrld\n
+1.19:Fare srcs sfrland\n
+1.20:\nVBMouse %x.%x (MSMOUSE %x.%x gibi)\n
+1.21:VBMouse zaten kurulu\n
+3.0:PS/2 tekerlekli fare bulunamad\n
+3.1:Tekerlek tespit edilemedi veya destek etkinleŸtirilmemiŸ\n
+3.2:Bilinmeyen tuŸ '%s'\n
+3.3:VirtualBox PCI cihaz bulunamaz, hata=%d\n
+3.4:VirtualBox iletiŸimi i‡in kullanlan tampon kilitlenemez, hata=%d\n
+3.5:VirtualBox iletiŸimi ‡alŸmyor, hata=%d\n
+3.6:VMware tespit edilemedi, hata=%ld\n
+3.7:VMware mutlak fare imle‡ hatas, hata=0x%lx\n
+3.8:PS//2 fare BIOS baŸlatlamaz, hata=%d\n
+3.9:INT33 baŸkas tarafndan ele ge‡irilmiŸ, gvenli bir Ÿekilde kaldrlamaz\n
+3.10:INT2F baŸkas tarafndan ele ge‡irilmiŸ, gvenli bir Ÿekilde kaldrlamaz\n
+3.11:Src yazlm verileri bulunamad (src yazlm kurulu de§il mi?)\n
+3.12:Ge‡ersiz argman '%s'\n
+3.13:'%s' i‡in argman gerekli\n
