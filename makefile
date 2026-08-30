@@ -89,11 +89,13 @@ moustest.obj: moustest.c .AUTODEPEND
 
 # Other targets
 clean: .SYMBOLIC
-	rm -f vbmouse.exe vbmouse.drv vbsf.exe vbados.flp *.obj *.map
+	rm -f vbmouse.exe vbmouse.drv vbsf.exe moustest.exe
+	rm -f *.obj *.map
+	rm -f vbados.zip vbados.flp vbasrc.zip
 
 vbados.flp:
 	mformat -C -f 1440 -v VBADOS -i $^@ ::
-	mcopy -i $^@ nls/*.tbl ::
+	mcopy -i $^@ unitbl/*.tbl ::
 	mcopy -i $^@ nls/vbsf.* nls/vbmouse.* ::
 
 # Build a floppy image containing the driver
@@ -102,5 +104,8 @@ flp: vbados.flp $(bins) $(infs) .SYMBOLIC
 
 # Build a zip with the driver binaries
 zip: vbmouse.exe vbmouse.drv oemsetup.inf vbsf.exe .SYMBOLIC
-	zip --DOS-names -fz- -j vbados.zip nls/*.tbl nls/vbsf.* nls/vbmouse.*
+	zip --DOS-names -fz- -j vbados.zip unitbl/*.tbl nls/vbsf.* nls/vbmouse.*
 	zip --DOS-names -fz- vbados.zip $(bins) $(infs)
+
+srczip: .SYMBOLIC
+	zip --DOS-names -fz- vbasrc.zip COPYING README.md makefile *.lnk *.h *.c *.inf nls/* unitbl/* doc/*
