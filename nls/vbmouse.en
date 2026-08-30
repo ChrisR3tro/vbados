@@ -16,7 +16,7 @@
 0.9:  integ <ON|OFF>          Enable/disable VirtualBox integration.
 0.10:  hostcur <ON|OFF>        Enable/disable mouse cursor rendering in the host.
 0.11:  reset                   Reset mouse driver.
-1.0:Wheel mouse found and enabled\n
+1.0:Found PS/2 mouse with %u buttons, %u wheels\n
 1.1:Setting wheel support to %s\n
 1.2:enabled
 1.3:disabled
@@ -38,6 +38,7 @@
 1.19:Reset mouse driver\n
 1.20:\nVBMouse %x.%x (like MSMOUSE %x.%x)\n
 1.21:VBMouse already installed\n
+1.22:Found serial mouse on COM%u with %u buttons, %u wheels\n
 3.0:Could not find PS/2 wheel mouse\n
 3.1:Wheel not detected or support not enabled\n
 3.2:Unknown key '%s'\n
@@ -47,8 +48,9 @@
 3.6:Could not detect VMware, err=%ld\n
 3.7:VMware absolute pointer error, err=0x%lx\n
 3.8:Cannot init PS/2 mouse BIOS, err=%d\n
-3.9:INT33 has been hooked by someone else, cannot safely remove\n
-3.10:INT2F has been hooked by someone else, cannot safely remove\n
+3.9:INT%X has been hooked by someone else, cannot safely remove\n
 3.11:Driver data not found (driver not installed?)\n
 3.12:Invalid argument '%s'\n
 3.13:Argument required for '%s'\n
+3.14:No mouse found\n
+3.15:Cannot find mouse in COM%u, err=%d\n

@@ -23,6 +23,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "utils.h"
+#include "bda.h"
 
 /** Standard PS/2 mouse IRQ. At least on VirtualBox. */
 #define PS2_MOUSE_IRQ        12
@@ -94,6 +95,12 @@ enum ps2m_sample_rate {
 
 /** Invoked by the BIOS when there is a mouse event. */
 typedef void (__far * LPFN_PS2CALLBACK)();
+
+static bool ps2m_installed()
+{
+	uint16_t equipment = bda_get_equipment();
+	return equipment & (1 << 2);
+}
 
 static ps2m_err ps2m_init(uint8_t packet_size);
 #pragma aux ps2m_init = \
