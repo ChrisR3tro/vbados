@@ -288,7 +288,7 @@ static void send_wheel_movement(int8_t z, BOOL horizontal)
 #endif /* USE_WHEEL */
 
 /** Called by the int33 mouse driver. */
-static void FAR int33_mouse_callback(uint16_t events, uint16_t buttons, int16_t x, int16_t y, int16_t delta_x, int16_t delta_y)
+void FAR int33_mouse_callback(uint16_t events, uint16_t buttons, int16_t x, int16_t y, int16_t delta_x, int16_t delta_y)
 #pragma aux (INT33_CB) int33_mouse_callback
 {
 	int status = 0;
