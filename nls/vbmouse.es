@@ -11,13 +11,17 @@
 0.2:Acciones y opciones soportadas:
 0.3:  install                 Instala el controlador (por defecto).
 0.4:    low                     Instala en memoria convencional (UMB si no).
-0.5:  uninstall               Desinstala el controlador de la memoria.
-0.6:  wheel <ON|OFF>          Habilita/deshabilita el soporte para la rueda.
-0.7:  wheelkey <TECLA|OFF>    Emula una tecla espec¡fica al rotar la rueda.
-0.8:                            Teclas soportadas: updn, pageupdn.
-0.9:  integ <ON|OFF>          Habilita/deshabilita integraci¢n con VirtualBox.
-0.10:  hostcur <ON|OFF>        Habilita/deshabilita cursor dibujado por anfitri¢n.
-0.11:  reset                   Reinicia el controlador del rat¢n.
+0.5:    ps2, com1, com2, ...    Especifica los puertos donde buscar el rat¢n.
+0.6:  uninstall               Desinstala el controlador de la memoria.
+0.7:  rescan <ps2|com1|..>    Vuelve a buscar rat¢n en los puertos especificados.
+0.8:  wheel <ON|OFF>          Habilita/deshabilita el soporte para la rueda.
+0.9:  wheelkey <TECLA|OFF>    Emula una tecla espec¡fica al rotar la rueda.
+0.10:                            Teclas soportadas: updn, pageupdn.
+0.11:  hwheelkey <TECLA|OFF>  Lo mismo pero para la rueda horizontal.
+0.12:                            Teclas soportadas: lr.
+0.13:  integ <ON|OFF>          Habilita/deshabilita integraci¢n con VirtualBox.
+0.14:  hostcur <ON|OFF>        Habilita/deshabilita cursor dibujado por anfitri¢n.
+0.15:  reset                   Reinicia el controlador del rat¢n.
 1.0:Encontrado rat¢n PS/2 con %u botones, %u ruedas\n
 1.1:Soporte para rueda %s\n
 1.2:habilitado
