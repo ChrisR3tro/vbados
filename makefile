@@ -124,7 +124,6 @@ flp: vbados.flp $(bins) $(infs) .SYMBOLIC
 
 # Build a zip with the driver binaries
 zip: vbmouse.exe vbmouse.drv oemsetup.inf vbsf.exe .SYMBOLIC
-	zip --DOS-names -fz- -j vbados.zip nls/vbsf.* nls/vbmouse.*
 	zip --DOS-names -fz- vbados.zip $(bins) $(infs)
 
 srczip: .SYMBOLIC

@@ -359,20 +359,6 @@ int modelist_get_current()
 	return 0;
 }
 
-void __far modelist_mouse_callback(uint16_t events, uint16_t buttons, int16_t x, int16_t y, int16_t delta_x, int16_t delta_y)
-#pragma aux (INT33_CB) mouse_callback
-{
-	int8_t z = buttons >> 8;
-
-	(void) delta_x;
-	(void) delta_y;
-
-#if 1
-	dprintf(DPREFIX "modelist_mouse_callback events=0x%x buttons=0x%x x=%d y=%d dx=%d dy=%d\n",
-	        events, buttons, x, y, delta_x, delta_y);
-#endif
-}
-
 void modelist_draw_window()
 {
 	const int list_width = 23;
