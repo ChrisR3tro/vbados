@@ -319,7 +319,7 @@ static void int33_get_sensitivity(uint16_t *sens_x, uint16_t *sens_y, uint16_t *
 	"pop bx" \
 	"mov [bx], dx" \
 	__parm [si] [di] [dx] \
-	__modify [ax]
+	__modify [ax bx cx dx]
 
 static uint16_t int33_get_driver_version(void);
 #pragma aux int33_get_driver_version = \
