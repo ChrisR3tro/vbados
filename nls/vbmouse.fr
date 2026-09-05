@@ -52,8 +52,7 @@
 3.6:Impossible de d‚tecter VMware, err=%ld\n
 3.7:Erreur de pointeur absolu de VMware, err=0x%lx\n
 3.8:Impossible d'initialiser le BIOS de souris PS/2, err=%d\n
-3.9:INT33 intercept‚ par quelqu'un d'autre, impossible de l'enlever de fa‡on s–re\n
-3.10:INT2F intercept‚ par quelqu'un d'autre, impossible de l'enlever de fa‡on s–re\n
+3.9:INT%X intercept‚ par quelqu'un d'autre, impossible de l'enlever de fa‡on s–re\n
 3.11:Les donn‚es du pilote sont introuvables (pilote non install‚ ?)\n
 3.12:Argument invalide '%s'\n
 3.13:Argument n‚cessaire pour '%s'\n

@@ -52,8 +52,7 @@
 3.6:VMware tespit edilemedi, hata=%ld\n
 3.7:VMware mutlak fare imle‡ hatas, hata=0x%lx\n
 3.8:PS//2 fare BIOS baŸlatlamaz, hata=%d\n
-3.9:INT33 baŸkas tarafndan ele ge‡irilmiŸ, gvenli bir Ÿekilde kaldrlamaz\n
-3.10:INT2F baŸkas tarafndan ele ge‡irilmiŸ, gvenli bir Ÿekilde kaldrlamaz\n
+3.9:INT%X baŸkas tarafndan ele ge‡irilmiŸ, gvenli bir Ÿekilde kaldrlamaz\n
 3.11:Src yazlm verileri bulunamad (src yazlm kurulu de§il mi?)\n
 3.12:Ge‡ersiz argman '%s'\n
 3.13:'%s' i‡in argman gerekli\n
