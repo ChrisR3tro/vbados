@@ -709,6 +709,7 @@ static void handle_mouse_event(uint16_t buttons, bool absolute, int x, int y, ch
 	}
 	data.buttons = buttons;
 
+	refresh_video_info();
 	refresh_cursor();
 
 	if (!data.event_handler) {
