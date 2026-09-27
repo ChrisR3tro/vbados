@@ -161,8 +161,12 @@ typedef struct tsrdata {
 	// Current mouse settings
 	/** Mouse speed, in mickeys per "line" (aka 8 pixels). */
 	struct point mickeysPerLine;
+	/** Mouse sensitivity, in 1..100.  */
+	uint8_t sensitivity_x, sensitivity_y;
+	/** Mouse sensitivity factor, precalculated. */
+	struct point sensitivity_factor;
 	/** Mouse acceleration "double-speed threshold", in mickeys per second. */
-	uint16_t doubleSpeedThreshold;
+	uint16_t double_speed_threshold;
 	/** Current window min coordinates. */
 	struct point min;
 	/** Current window max coordinates. */
