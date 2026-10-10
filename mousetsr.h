@@ -192,7 +192,10 @@ typedef struct tsrdata {
 	struct point pos;
 	/** Current remainder of movement that does not yet translate to an entire pixel
 	 *  (8ths of pixel). */
-	struct point pos_frac;
+	struct point pos_pixel_frac;
+	/** Current remainder of movement that does not yet translate to one sensitivity unit (4096)
+	 *  @see apply_sensitivity */
+	struct point pos_sens_frac;
 	/** Current delta movement (in mickeys) since the last report. */
 	struct point delta;
 	/** Last absolute position (to compute a delta for relative motion emulation). Using -1 for "none". */
