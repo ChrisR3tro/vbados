@@ -13,3 +13,4 @@ export Inquire.1
 export Enable.2
 export Disable.3
 export MouseGetIntVect.4
+export WheelHookProc

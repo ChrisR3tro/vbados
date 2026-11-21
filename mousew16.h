@@ -50,4 +50,18 @@ typedef MOUSEINFO __far *LPMOUSEINFO;
 typedef void (__far *LPFN_MOUSEEVENT)(unsigned short Status, short deltaX, short deltaY, short ButtonCount, short extra1, short extra2);
 #pragma aux MOUSEEVENTPROC parm [ax] [bx] [cx] [dx] [di] [si]
 
+/* Special defines for wheel usage. */
+
+#ifndef WHEEL_DELTA
+#define WHEEL_DELTA 120
+#endif
+
+#ifndef WHEEL_PAGESCROLL
+#define WHEEL_PAGESCROLL UINT_MAX
+#endif
+
+#ifndef MSH_MOUSEWHEEL
+#define MSH_MOUSEWHEEL "MSWHEEL_ROLLMSG"
+#endif
+
 #endif
