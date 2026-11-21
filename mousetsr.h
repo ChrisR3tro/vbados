@@ -59,7 +59,7 @@
 #define MAX_PACKET_SIZE 4
 
 /** Maximum number of 55ms ticks that may pass between two bytes of the same packet */
-#define MAX_PACKET_DELAY 2
+#define MAX_PACKET_DELAY 6
 
 /** Maximum COMn port. */
 #define MAX_PORTS 4
