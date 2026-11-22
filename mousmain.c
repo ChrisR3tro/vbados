@@ -647,7 +647,7 @@ static void uninstall_driver(LPTSRDATA data)
 	printf(_(1, 18, "Driver uninstalled\n"));
 }
 
-static int driver_reset(void)
+static bool driver_reset(void)
 {
 	printf(_(1, 19, "Reset mouse driver\n"));
 	return int33_reset() == INT33_MOUSE_FOUND;
