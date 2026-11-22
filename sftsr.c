@@ -1040,9 +1040,8 @@ static vboxerr find_next_from_vbox(unsigned openfile, char __far *path)
 		}
 	} else {
 		drive = sdb->drive & DOS_SDB_DRIVE_MASK;
-		// For find next calls, it's not really important what we pass here,
-		// as long as it's not empty.
-		shflstring_strcpy(&shflstr.shflstr, " ");
+		// For find next calls, it's not really important what we pass here.
+		shflstring_clear(&shflstr.shflstr);
 	}
 
 
