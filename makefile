@@ -70,6 +70,11 @@ vbmouse.drv: mousew16.lnk $(mousew16_objs)
 mousew16.obj: mousew16.c .AUTODEPEND
 	$(compile_w16dll)
 
+# Windows 2.x version
+# TODO 2.x setup.exe expects an exactly 400byte long stub (option stub=...)
+vbmouse2.drv: mousew16.lnk $(mousew16_objs)
+	*wlink @$[@ name $@ file { $(mousew16_objs) } option version=2.0 option alignment=16
+
 # DOS shared folders
 vbsf.exe: vbsf.lnk $(sfdos_objs) kittenc.exe
 	*wlink @$[@ name $@ file { $(sfdos_objs) }
