@@ -25,6 +25,8 @@
 #include "vboxshfl.h"
 #include "sftsr.h"
 
+#if USE_LFN_TO_SHORT
+
 #define REVERSE_HASH 1
 
 static inline bool translate_filename_from_host(SHFLSTRING *, bool, bool);
@@ -426,6 +428,14 @@ return_name:
 
 	return len;
 }
+#else
+static uint16_t get_true_host_name_n(TSRDATAPTR data, int drive, uint8_t *dst, char __far *src, uint16_t buflen, uint16_t count)
+{
+	// Do unicode conversion but not LFN
+	return local_to_utf8_n(data, dst, src, buflen, count);
+}
+
+#endif // USE_LFN_TO_SHORT
 
 static inline uint16_t get_true_host_name(TSRDATAPTR data, int drive, uint8_t *dst, char __far *src, uint16_t buflen)
 {

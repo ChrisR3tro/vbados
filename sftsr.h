@@ -26,6 +26,8 @@
 #include "vbox.h"
 #include "int21dos.h"
 
+/** Transform long file names into short DOS names. */
+#define USE_LFN_TO_SHORT 1
 /** Trace all int2F calls into dlog */
 #define TRACE_CALLS   0
 
