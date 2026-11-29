@@ -72,8 +72,11 @@ mousew16.obj: mousew16.c .AUTODEPEND
 
 # Windows 2.x version
 # TODO 2.x setup.exe expects an exactly 400byte long stub (option stub=...)
-vbmouse2.drv: mousew16.lnk $(mousew16_objs)
-	*wlink @$[@ name $@ file { $(mousew16_objs) } option version=2.0 option alignment=16
+vbmouse2.drv: mousew16.lnk mousew2.lnk dosstub.exe $(mousew16_objs)
+	*wlink @mousew16.lnk @mousew2.lnk name $@ file { $(mousew16_objs) }
+
+dosstub.exe: dosstub.asm .AUTODEPEND
+	*wcl -fo=$^@ $[@ -\"option fullheader\"
 
 # DOS shared folders
 vbsf.exe: vbsf.lnk $(sfdos_objs) kittenc.exe

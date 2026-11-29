@@ -3,6 +3,7 @@ vbados.zip
 vbmouse.exe
 vbmouse.drv
 vbsf.exe
+dosstub.exe
 *.o
 *.obj
 *.map
