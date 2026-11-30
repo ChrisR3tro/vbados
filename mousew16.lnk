@@ -19,6 +19,7 @@ option stub=dosstub.exe
 segment CALLBACKS fixed shared  # We need a non-moveable segment to store our callback routines
 segment CLASS DATA fixed shared # Likewise fix the data segment, too cumbersome if not
 # We don't do the normal DLL prolog in the interrupt handlers, for example
+segment _TEXT discardable       # The rest of code (e.g. Enable) can be discarded
 
 export Inquire.1
 export Enable.2
