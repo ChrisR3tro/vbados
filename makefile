@@ -72,8 +72,8 @@ mousew16.obj: mousew16.c .AUTODEPEND
 	$(compile_w16dll)
 
 # stub/fake DOS exec header used in vbmouse.drv, see mousew16.lnk
-dosstub.exe: dosstub.asm .AUTODEPEND
-	*wcl -fo=$^@ $[@ -\"option fullheader\"
+dosstub.exe: dosstub.asm dosstub.lnk
+	*wcl @dosstub.lnk -fe=$^@ $[@
 
 # DOS shared folders
 vbsf.exe: vbsf.lnk $(sfdos_objs) kittenc.exe
@@ -117,8 +117,8 @@ kittenc.exe: kittenc.c
 # Other targets
 clean: .SYMBOLIC
 	rm -f vbados.zip vbados.flp vbasrc.zip
-	rm -f $(bins) $(host_bins)
-	rm -f *.obj *.map
+	rm -f $(bins) $(host_bins) dosstub.exe
+	rm -f *.o *.obj *.map
 
 vbados.flp:
 	mformat -C -f 1440 -v VBADOS -i $^@ ::
