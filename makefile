@@ -64,17 +64,13 @@ mousmain.obj: mousmain.c .AUTODEPEND
 	$(compile_dos)
 
 # Windows 3.x mouse driver
-vbmouse.drv: mousew16.lnk $(mousew16_objs)
+vbmouse.drv: mousew16.lnk dosstub.exe $(mousew16_objs)
 	*wlink @$[@ name $@ file { $(mousew16_objs) }
 
 mousew16.obj: mousew16.c .AUTODEPEND
 	$(compile_w16dll)
 
-# Windows 2.x version
-# TODO 2.x setup.exe expects an exactly 400byte long stub (option stub=...)
-vbmouse2.drv: mousew16.lnk mousew2.lnk dosstub.exe $(mousew16_objs)
-	*wlink @mousew16.lnk @mousew2.lnk name $@ file { $(mousew16_objs) }
-
+# stub/fake DOS exec header used in vbmouse.drv, see mousew16.lnk
 dosstub.exe: dosstub.asm .AUTODEPEND
 	*wcl -fo=$^@ $[@ -\"option fullheader\"
 

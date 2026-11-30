@@ -370,7 +370,7 @@ static BOOL send_native_wheel_msgs(HWND hWnd, DWORD time, POINT cursor, int z, B
 }
 
 /** GetMsgProc hook, called for every message before being returned by GetMessage. */
-LRESULT CALLBACK WheelHookProc(int code, WPARAM wParam, LPARAM lParam)
+LRESULT CALLBACK __loadds WheelHookProc(int code, WPARAM wParam, LPARAM lParam)
 {
 	if (code >= 0) {
 		// TODO Unclear if on win9x PeekMessage will also call this hook
