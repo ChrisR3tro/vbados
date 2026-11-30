@@ -3,7 +3,11 @@ vbados.zip
 vbmouse.exe
 vbmouse.drv
 vbsf.exe
+kittenc.exe
+unitbl2c.exe
+moustest.exe
 dosstub.exe
+unitbl.h
 *.o
 *.obj
 *.map
