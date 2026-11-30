@@ -132,4 +132,4 @@ zip: $(bins) $(infs) .SYMBOLIC
 	zip --DOS-names -fz- vbados.zip $(bins) $(infs)
 
 srczip: .SYMBOLIC
-	zip --DOS-names -fz- vbasrc.zip COPYING README.md makefile *.lnk *.h *.c *.inf nls/* unitbl/* doc/*
+	zip --DOS-names -fz- vbasrc.zip COPYING README.md makefile *.lnk *.h *.c *.asm *.inf nls/* unitbl/* doc/*
