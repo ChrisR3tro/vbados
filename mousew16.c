@@ -655,24 +655,24 @@ VOID FAR PASCAL Enable(LPFN_MOUSEEVENT lpEventProc)
 		if (flags.wheel) {
 			// Initialize functions we need
 			userapi.hUser = (HINSTANCE) GetModuleHandle("USER");
-			userapi.EnumChildWindows = (LPVOID) GetProcAddress(userapi.hUser, "EnumChildWindows");
-			userapi.DefHookProc = (LPVOID) GetProcAddress(userapi.hUser, "DefHookProc");
-			userapi.GetActiveWindow = (LPVOID) GetProcAddress(userapi.hUser, "GetActiveWindow");
-			userapi.GetClassName = (LPVOID) GetProcAddress(userapi.hUser, "GetClassName");
-			userapi.GetParent = (LPVOID) GetProcAddress(userapi.hUser, "GetParent");
-			userapi.GetWindowLong = (LPVOID) GetProcAddress(userapi.hUser, "GetWindowLong");
-			userapi.GetWindowText = (LPVOID) GetProcAddress(userapi.hUser, "GetWindowText");
-			userapi.IsWindowEnabled = (LPVOID) GetProcAddress(userapi.hUser, "IsWindowEnabled");
-			userapi.PostMessage = (LPVOID) GetProcAddress(userapi.hUser, "PostMessage");
-			userapi.RegisterWindowMessage = (LPVOID) GetProcAddress(userapi.hUser, "RegisterWindowMessage");
-			userapi.SetWindowsHook = (LPVOID) GetProcAddress(userapi.hUser, "SetWindowsHook");
-			userapi.UnhookWindowsHook = (LPVOID) GetProcAddress(userapi.hUser, "UnhookWindowsHook");
-			userapi.WindowFromPoint = (LPVOID) GetProcAddress(userapi.hUser, "WindowFromPoint");
+			userapi.EnumChildWindows = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(55));
+			userapi.DefHookProc = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(235));
+			userapi.GetActiveWindow = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(60));
+			userapi.GetClassName = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(58));
+			userapi.GetParent = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(46));
+			userapi.GetWindowLong = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(135));
+			userapi.GetWindowText = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(36));
+			userapi.IsWindowEnabled = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(35));
+			userapi.PostMessage = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(110));
+			userapi.RegisterWindowMessage = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(118));
+			userapi.SetWindowsHook = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(121));
+			userapi.UnhookWindowsHook = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(234));
+			userapi.WindowFromPoint = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(30));
 
 			wheel_msg_private = userapi.RegisterWindowMessage("VBMOUSE_WHEEL");
 
 #if USE_WHEEL32
-			userapi.DispatchMessage32 = (LPVOID) GetProcAddress(userapi.hUser, "DispatchMessage32");
+			userapi.DispatchMessage32 = (LPVOID) GetProcAddress(userapi.hUser, MAKEINTRESOURCE(822));
 			wheel_msg_ms = userapi.RegisterWindowMessage("MSWHEEL_ROLLMSG");
 			wheel_msg_ms_horz = 0; // TODO
 #endif
