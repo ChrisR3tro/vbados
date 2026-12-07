@@ -147,7 +147,7 @@ static int get_op_drive_num(union INTPACK __far *r)
 
 	case DOS_FN_GET_DISK_FREE:
 		// Otherwise just get the current drive from dos
-		return drive_letter_to_index(data.dossda->drive_cds->curr_path[0]);
+		return drive_letter_to_index(data.dossda->curdrive_cds->curr_path[0]);
 
 	case DOS_FN_FIND_NEXT:
 		// For find next, we stored the drive inside the SDB during find first.
@@ -1428,7 +1428,7 @@ static uint16_t disk_bytes_to_clusters(uint64_t bytes);
 
 static void handle_get_disk_free(union INTPACK __far *r)
 {
-	const char __far *path = data.dossda->drive_cds->curr_path; // Use the current path
+	const char __far *path = data.dossda->curdrive_cds->curr_path; // Use the current path
 	int drive = drive_letter_to_index(path[0]);
 	SHFLROOT root = data.drives[drive].root;
 	unsigned buf_size = sizeof(SHFLVOLINFO);

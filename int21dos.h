@@ -165,18 +165,31 @@ static void dos_set_psp(segment_t psp);
 	__modify [ax]
 
 // Internal DOS structures
+// For documentation of these, better grab "Undocumented DOS" or similar
 
-// For documentation of these, better grab "Undocumented DOS" or similar book
-// These are probably valid only on DOS >= 4
+/** Use the DOS 4.0+ version of these structs.
+  * Otherwise use DOS 3.3 version (didn't bother to check anything else). */
+#define TARGET_DOS 0x40
 
 typedef _Packed struct dos_current_directory_structure {
 	char curr_path[67];
 	uint16_t flags;
 	uint32_t disk_blk;
 	void __far * info;
-	char pad1[11];
+	uint16_t root_path_len;
+#if TARGET_DOS == 0x40
+	char pad1[9];
+#else
+	char pad1[2];
+#endif
 } DOSCDS;
+#if TARGET_DOS == 0x40
 STATIC_ASSERT(sizeof(DOSCDS) == 88);
+#else
+STATIC_ASSERT(sizeof(DOSCDS) == 81);
+#endif
+STATIC_ASSERT(offsetof(DOSCDS, flags) == 0x43);
+STATIC_ASSERT(offsetof(DOSCDS, info) == 0x49);
 
 enum dos_cds_flags {
 	DOS_CDS_FLAG_PHYSICAL = 0x4000,
@@ -249,7 +262,11 @@ typedef _Packed struct dos_swappable_area {
 	uint16_t cur_psp;
 	uint8_t pad1[4];
 	uint8_t cur_drive;
+#if TARGET_DOS == 0x40
 	uint8_t pad2[135];
+#else
+	uint8_t pad2[123];
+#endif
 	char fn1[128];
 	char fn2[128];
 	DOSSDB sdb;
@@ -261,9 +278,16 @@ typedef _Packed struct dos_swappable_area {
 	uint8_t pad4[11];
 	uint8_t search_attr;
 	uint8_t open_mode;
-	uint8_t pad5[51];
-	DOSCDS __far *drive_cds;
-	uint8_t pad6[12];
+#if TARGET_DOS == 0x40
+	uint8_t pad5[43];
+#else
+	uint8_t pad5[40];
+#endif
+	void __far *char_devhdr;
+	DOSSFT __far *cur_sft;
+	DOSCDS __far *curdrive_cds;
+	void __far *caller_fcb;
+	uint8_t pad6[8];
 	uint16_t fn1_csoffset;
 	uint16_t fn2_csoffset;
 	uint8_t pad7[71];
@@ -276,15 +300,27 @@ typedef _Packed struct dos_swappable_area {
 } DOSSDA;
 STATIC_ASSERT(offsetof(DOSSDA, cur_dta) == 0xC);
 STATIC_ASSERT(offsetof(DOSSDA, cur_drive) == 0x16);
+#if TARGET_DOS == 0x40
 STATIC_ASSERT(offsetof(DOSSDA, fn1) == 0x9E);
 STATIC_ASSERT(offsetof(DOSSDA, fn2) == 0x11E);
 STATIC_ASSERT(offsetof(DOSSDA, sdb) == 0x19E);
 STATIC_ASSERT(offsetof(DOSSDA, found_file) == 0x1B3);
+STATIC_ASSERT(offsetof(DOSSDA, fcb_fn1) == 0x22B);
 STATIC_ASSERT(offsetof(DOSSDA, search_attr) == 0x24D);
 STATIC_ASSERT(offsetof(DOSSDA, open_mode) == 0x24E);
-STATIC_ASSERT(offsetof(DOSSDA, drive_cds) == 0x282);
+STATIC_ASSERT(offsetof(DOSSDA, curdrive_cds) == 0x282);
 STATIC_ASSERT(offsetof(DOSSDA, openex_act) == 0x2DD);
 STATIC_ASSERT(offsetof(DOSSDA, openex_mode) == 0x2E1);
+#else
+STATIC_ASSERT(offsetof(DOSSDA, fn1) == 0x92);
+STATIC_ASSERT(offsetof(DOSSDA, fn2) == 0x112);
+STATIC_ASSERT(offsetof(DOSSDA, sdb) == 0x192);
+STATIC_ASSERT(offsetof(DOSSDA, found_file) == 0x1A7);
+STATIC_ASSERT(offsetof(DOSSDA, fcb_fn1) == 0x218);
+STATIC_ASSERT(offsetof(DOSSDA, search_attr) == 0x23A);
+STATIC_ASSERT(offsetof(DOSSDA, open_mode) == 0x23B);
+STATIC_ASSERT(offsetof(DOSSDA, curdrive_cds) == 0x26C);
+#endif
 
 typedef _Packed struct dos_list_of_lists {
 	char pad1[22];
@@ -292,6 +328,8 @@ typedef _Packed struct dos_list_of_lists {
 	char pad2[7];
 	uint8_t last_drive;
 } DOSLOL;
+STATIC_ASSERT(offsetof(DOSLOL, cds) == 0x16);
+STATIC_ASSERT(offsetof(DOSLOL, last_drive) == 0x21);
 
 typedef _Packed struct dos_nls_table {
 	uint8_t table_id;
