@@ -284,16 +284,16 @@ static void fix_wildcards(SHFLSTRING *str, bool expand_tilde)
 		switch (str->ach[i]) {
 		case '?':
 			// First ? in the sequence..
-			if (last_wildcard == 0) last_wildcard = i;
+			if (last_wildcard == 0) last_wildcard = o;
 			break;
 		case '.':
-			last_period = i;
-			if (last_wildcard && (i - last_wildcard >= 2)) {
+			if (last_wildcard && (o - last_wildcard >= 1)) {
 				// A sequence of ?s that ends with a '.': replace it all with *
 				o = last_wildcard;
 				str->ach[o++] = '*';
 				str->ach[o] = '.';
 			}
+			last_period = o;
 			// Note: don't reset last_wildcard until we find a real non-wildcard char
 			// The extension could still be '.???' (all wildcards)
 			break;
@@ -313,7 +313,7 @@ static void fix_wildcards(SHFLSTRING *str, bool expand_tilde)
 		}
 	}
 
-	if (last_wildcard && (i - last_wildcard >= 2)) {
+	if (last_wildcard && (o - last_wildcard >= 1)) {
 		// We reached the end of the pattern with a sequence of ?s
 		// Either no extension or .??? or .x??
 		// The same logic applies: replace with *
