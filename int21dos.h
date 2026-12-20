@@ -299,6 +299,7 @@ typedef _Packed struct dos_swappable_area {
 	DOSDIR rename_file;
 } DOSSDA;
 STATIC_ASSERT(offsetof(DOSSDA, cur_dta) == 0xC);
+STATIC_ASSERT(offsetof(DOSSDA, cur_psp) == 0x10);
 STATIC_ASSERT(offsetof(DOSSDA, cur_drive) == 0x16);
 #if TARGET_DOS == 0x40
 STATIC_ASSERT(offsetof(DOSSDA, fn1) == 0x9E);

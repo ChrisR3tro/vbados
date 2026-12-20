@@ -468,6 +468,7 @@ static vboxerr close_openfile(unsigned openfile)
 	// assume the file is lost and leak the handle
 	data.files[openfile].root = SHFL_ROOT_NIL;
 	data.files[openfile].handle = SHFL_HANDLE_NIL;
+	data.files[openfile].psp = 0;
 
 	return err;
 }
@@ -613,6 +614,9 @@ static void handle_create_open_ex(union INTPACK __far *r)
 
 	data.files[openfile].root = root;
 	data.files[openfile].handle = parms.create.Handle;
+	// Normal handle-based files are closed by DOS via INT 2Fh/1106h (handle_close).
+	// Only tag FCB opens (bit 15 of sft->open_mode) for cleanup in handle_close_all.
+	data.files[openfile].psp = (sft->open_mode & 0x8000) ? data.dossda->cur_psp : 0;
 
 	// Fill in the SFT
 	map_shfl_info_to_dossft(sft, &parms.create.Info);
@@ -862,13 +866,16 @@ static void handle_seek_end(union INTPACK __far *r)
 
 static void handle_close_all(union INTPACK __far *r)
 {
+	uint16_t cur_psp = data.dossda->cur_psp;
 	unsigned i;
 
-	dputs("handle_close_all");
+	dprintf("handle_close_all psp=0x%x\n", cur_psp);
 
-	for (i = 0; i < NUM_FILES; ++i) {
-		if (data.files[i].root != SHFL_ROOT_NIL) {
-			close_openfile(i);
+	if (cur_psp) {
+		for (i = 0; i < NUM_FILES; ++i) {
+			if (data.files[i].root != SHFL_ROOT_NIL && data.files[i].psp == cur_psp) {
+				close_openfile(i);
+			}
 		}
 	}
 
@@ -1010,6 +1017,7 @@ static vboxerr open_search_dir(unsigned openfile, int drive, char __far *path)
 
 	data.files[openfile].root = root;
 	data.files[openfile].handle = parms.create.Handle;
+	data.files[openfile].psp = data.dossda->cur_psp;
 
 	return 0;
 }
