@@ -1079,10 +1079,16 @@ static vboxerr find_next_from_vbox(unsigned openfile, char __far *path)
 		}
 	} else {
 		drive = sdb->drive & DOS_SDB_DRIVE_MASK;
-		// For find next calls, it's not really important what we pass here,
-		// as long as we pass _something_.
-		// (otherwise, if empty, VirtualBox falls back to unfiltered search)
-		shflstring_strcpy(&shflstr.shflstr, " ");
+		if (sdb->par_clstr == 2) {
+			// Deferred listing (after synthetic '.' / '..'): pass empty path so
+			// VirtualBox reads directly from the open dir handle without SearchHandle.
+			shflstring_clear(&shflstr.shflstr);
+		} else {
+			// For find next calls, it's not really important what we pass here,
+			// as long as we pass _something_.
+			// (otherwise, if empty, VirtualBox falls back to unfiltered search)
+			shflstring_strcpy(&shflstr.shflstr, " ");
+		}
 	}
 
 
@@ -1110,6 +1116,14 @@ static vboxerr find_next_from_vbox(unsigned openfile, char __far *path)
 		}
 
 		dprintf("got diritem name=%s\n", shfldirinfo.dirinfo.name.ach);
+
+		// Skip '.' and '..' from host readdir() (out-of-order on ext4, and invalid in root dirs);
+		// subdirectories emit them first in handle_find_first / handle_find_next.
+		if (shfldirinfo.dirinfo.name.ach[0] == '.' &&
+		    (shfldirinfo.dirinfo.name.u16Length == 1 ||
+		     (shfldirinfo.dirinfo.name.u16Length == 2 && shfldirinfo.dirinfo.name.ach[1] == '.'))) {
+			continue;
+		}
 
 		if (!is_valid_dos_file(&shfldirinfo.dirinfo.Info)) {
 			dputs("hiding file with invalid info");
@@ -1253,6 +1267,28 @@ static void handle_find_first(union INTPACK __far *r)
 	// Remember it for future calls
 	set_sdb_openfile_index(&data.dossda->sdb, openfile);
 
+	// Real FAT omits '.' and '..' in root dirs, and always lists them first in subdirs.
+	if ((search_attr & _A_SUBDIR) && my_strrchr(path + 2, '\\') > 0) {
+		bool match_dot = matches_8_3_wildcard(".          ", search_mask);
+		bool match_dotdot = matches_8_3_wildcard("..         ", search_mask);
+		if (match_dot || match_dotdot) {
+			DOSDIR __far *found_file = &data.dossda->found_file;
+			map_shfl_info_to_dosdir(found_file, &parms.create.Info);
+			found_file->attr = _A_SUBDIR;
+			found_file->f_size = 0;
+			_fmemcpy(found_file->filename, match_dot ? ".          " : "..         ", 8+3);
+			*(uint16_t __far *)&data.dossda->sdb.pad1[0] = found_file->f_time;
+			*(uint16_t __far *)&data.dossda->sdb.pad1[2] = found_file->f_date;
+			data.dossda->sdb.par_clstr = (match_dot && match_dotdot) ? 1 : 2;
+			if (!is_8_3_wildcard(search_mask)) {
+				close_openfile(openfile);
+				clear_sdb_openfile_index(&data.dossda->sdb);
+			}
+			clear_dos_err(r);
+			return;
+		}
+	}
+
 	err = find_next_from_vbox(openfile, path);
 	if (err) {
 		// If we are finished, or any other error, close the dir handle
@@ -1302,6 +1338,19 @@ static void handle_find_next(union INTPACK __far *r)
 
 	if (!is_valid_openfile_index(openfile)) {
 		set_dos_err(r, DOS_ERROR_NO_MORE_FILES);
+		return;
+	}
+
+	if (data.dossda->sdb.par_clstr == 1) {
+		DOSDIR __far *found_file = &data.dossda->found_file;
+		_fmemcpy(found_file->filename, "..         ", 8+3);
+		found_file->attr = _A_SUBDIR;
+		found_file->f_size = 0;
+		found_file->f_time = *(uint16_t __far *)&data.dossda->sdb.pad1[0];
+		found_file->f_date = *(uint16_t __far *)&data.dossda->sdb.pad1[2];
+		found_file->start_cluster = 0;
+		data.dossda->sdb.par_clstr = 2;
+		clear_dos_err(r);
 		return;
 	}
 
