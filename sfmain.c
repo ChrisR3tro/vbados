@@ -840,7 +840,7 @@ int main(int argc, const char *argv[])
 			}
 		}
 
-		printf(_(1, 9, "\nVBSharedFolders %x.%x\n"), VERSION_MAJOR, VERSION_MINOR);
+		printf("\nVBSharedFolders %x.%x%s\n", VERSION_MAJOR, VERSION_MINOR, VERSION_POSTFIX);
 
 		if (data) {
 			printf(_(1, 10, "VBSF already installed\n"));
