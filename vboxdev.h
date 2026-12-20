@@ -1285,6 +1285,9 @@ typedef enum SHFLFSOBJATTRADD
 //AssertCompileSize(RTDEV,        4);
 //AssertCompileSize(RTUID,        4);
 
+#define RTFS_DOS_SHIFT    16
+#define RTFS_DOS_ARCHIVED (0x0020UL << RTFS_DOS_SHIFT)
+
 /**
  * Shared folder filesystem object attributes.
  */

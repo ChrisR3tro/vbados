@@ -544,6 +544,8 @@ static void handle_create_open_ex(union INTPACK __far *r)
 	translate_filename_to_host(drive, &shflstr.shflstr, path);
 
 	memset(&parms.create, 0, sizeof(SHFLCREATEPARMS));
+	parms.create.Handle = SHFL_HANDLE_NIL;
+	parms.create.Info.Attr.fMode = RTFS_DOS_ARCHIVED;
 	if (action & OPENEX_REPLACE_IF_EXISTS) {
 		parms.create.CreateFlags |= SHFL_CF_ACT_REPLACE_IF_EXISTS;
 	} else if (action & OPENEX_OPEN_IF_EXISTS) {
