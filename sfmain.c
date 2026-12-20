@@ -162,6 +162,7 @@ static void close_openfiles(LPTSRDATA data, int drive)
 
 		data->files[i].root = SHFL_ROOT_NIL;
 		data->files[i].handle = SHFL_HANDLE_NIL;
+		data->files[i].psp = 0;
 	}
 }
 
@@ -567,6 +568,7 @@ static int configure_driver(LPTSRDATA data)
 	for (i = 0; i < NUM_FILES; ++i) {
 		data->files[i].root = SHFL_ROOT_NIL;
 		data->files[i].handle = SHFL_HANDLE_NIL;
+		data->files[i].psp = 0;
 	}
 
 	// Configure the debug logging port

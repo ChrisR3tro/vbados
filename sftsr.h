@@ -78,6 +78,8 @@ typedef struct {
 typedef struct {
 	uint32_t root;
 	uint64_t handle;
+	/** Owner PSP for non-JFT handles (FindFirst dirs / FCBs), or 0 for JFT/SFT-managed files. */
+	uint16_t psp;
 } OPENFILE;
 // TODO: Technically we could reduce the size of the above struct to save a bit of mem
 // In the current implementation the max handle virtualbox can give is < 4K,
